@@ -158,17 +158,15 @@
         campaignVideo.addEventListener('contextmenu', (event) => event.preventDefault());
 
         const soundButton = document.querySelector('.campaign-video-sound');
-        if (soundButton) soundButton.hidden = true;
+        campaignVideo.muted = true;
+        if (soundButton) soundButton.hidden = false;
 
-        const audioAutoplay = campaignVideo.play();
-        if (audioAutoplay && typeof audioAutoplay.catch === 'function') {
-            audioAutoplay.catch(() => {
-                campaignVideo.muted = true;
-                const mutedAutoplay = campaignVideo.play();
-                if (mutedAutoplay && typeof mutedAutoplay.catch === 'function') mutedAutoplay.catch(() => {});
+        const mutedAutoplay = campaignVideo.play();
+        if (mutedAutoplay && typeof mutedAutoplay.catch === 'function') {
+            mutedAutoplay.catch(() => {
                 if (soundButton) {
                     const label = soundButton.querySelector('span');
-                    if (label) label.textContent = 'Ativar som';
+                    if (label) label.textContent = 'Toque para reproduzir';
                     soundButton.hidden = false;
                 }
             });
