@@ -400,6 +400,15 @@ body {
     height: 240px !important;
 }
 
+.pix-qr-fallback {
+    max-width: 280px;
+    margin: 0 auto;
+    color: #596b75;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
 .pix-beneficiary {
     margin: 8px 0 18px;
     color: #596b75;
