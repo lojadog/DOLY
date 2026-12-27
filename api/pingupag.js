@@ -29,18 +29,42 @@ async function requestProvider(path, options, apiKey) {
     }
 }
 
+function isValidCpf(document) {
+    if (document.length !== 11 || /^(\d)\1{10}$/.test(document)) return false;
+    const digits = [...document].map(Number);
+    const firstSum = digits.slice(0, 9).reduce((sum, digit, index) => sum + digit * (10 - index), 0);
+    const firstDigit = (firstSum * 10) % 11 % 10;
+    const secondSum = digits.slice(0, 10).reduce((sum, digit, index) => sum + digit * (11 - index), 0);
+    const secondDigit = (secondSum * 10) % 11 % 10;
+    return firstDigit === digits[9] && secondDigit === digits[10];
+}
+
+function isValidCnpj(document) {
+    if (document.length !== 14 || /^(\d)\1{13}$/.test(document)) return false;
+    const digits = [...document].map(Number);
+    const firstWeights = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const secondWeights = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const digitFor = (values, weights) => {
+        const remainder = values.reduce((sum, digit, index) => sum + digit * weights[index], 0) % 11;
+        return remainder < 2 ? 0 : 11 - remainder;
+    };
+    return digitFor(digits.slice(0, 12), firstWeights) === digits[12]
+        && digitFor(digits.slice(0, 13), secondWeights) === digits[13];
+}
+
 function cleanCustomer(customer) {
     const name = typeof customer?.name === 'string' ? customer.name.trim().replace(/\s+/g, ' ') : '';
     const email = typeof customer?.email === 'string' ? customer.email.trim().toLowerCase() : '';
     const document = typeof customer?.document === 'string' ? customer.document.replace(/\D/g, '') : '';
     const phone = typeof customer?.phone === 'string' ? customer.phone.replace(/\D/g, '') : '';
 
-    if (name.length < 2 || name.length > 120) return null;
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
-    if (![11, 14].includes(document.length)) return null;
-    if (![10, 11].includes(phone.length)) return null;
+    if (name.length < 2 || name.length > 120) return { error: 'Informe o nome completo.' };
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Confira o e-mail informado.' };
+    if (!(isValidCpf(document) || isValidCnpj(document))) return { error: 'Confira o CPF ou CNPJ informado.' };
+    const areaCode = Number(phone.slice(0, 2));
+    if (![10, 11].includes(phone.length) || areaCode < 11 || areaCode > 99) return { error: 'Informe um celular válido com DDD.' };
 
-    return { name, email, document, phone };
+    return { customer: { name, email, document, phone } };
 }
 
 function providerChargeError(statusCode) {
@@ -54,13 +78,12 @@ function providerChargeError(statusCode) {
 
 async function createCharge(req, res, apiKey) {
     const amountCents = Number(req.body?.amountCents);
-    const customer = cleanCustomer(req.body?.customer);
+    const customerResult = cleanCustomer(req.body?.customer);
     if (!Number.isInteger(amountCents) || amountCents < 500 || amountCents > 1000000) {
         return sendJson(res, 400, { error: 'Escolha um valor entre R$ 5,00 e R$ 10.000,00.' });
     }
-    if (!customer) {
-        return sendJson(res, 400, { error: 'Confira nome, e-mail, CPF/CNPJ e celular.' });
-    }
+    if (customerResult.error) return sendJson(res, 400, { error: customerResult.error });
+    const customer = customerResult.customer;
 
     const reference = `VAQUINHA-${randomUUID()}`;
     try {
