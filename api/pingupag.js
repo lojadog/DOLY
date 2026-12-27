@@ -8,6 +8,14 @@ function sendJson(res, statusCode, payload) {
     res.status(statusCode).json(payload);
 }
 
+function normalizeQrCodeImage(value) {
+    if (typeof value !== 'string') return '';
+    const image = value.trim();
+    if (image.startsWith('data:image/')) return image;
+    const base64 = image.replace(/\s/g, '');
+    return /^[A-Za-z0-9+/]+={0,2}$/.test(base64) ? `data:image/png;base64,${base64}` : '';
+}
+
 async function requestProvider(path, options, apiKey) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -127,10 +135,12 @@ async function createCharge(req, res, apiKey) {
             return sendJson(res, 502, { error: 'O PinguPag respondeu, mas não confirmou a criação do Pix. Confira sua conta e tente novamente.' });
         }
 
-        const qrCode = typeof payload.qr_code === 'string' ? payload.qr_code : '';
-        const qrCodeImage = typeof payload.qr_code_base64 === 'string' && payload.qr_code_base64.startsWith('data:image/')
-            ? payload.qr_code_base64
-            : '';
+        let qrCode = typeof payload.qr_code === 'string' ? payload.qr_code.trim() : '';
+        let qrCodeImage = normalizeQrCodeImage(payload.qr_code_base64);
+        if (!qrCodeImage && qrCode.startsWith('data:image/')) {
+            qrCodeImage = qrCode;
+            qrCode = '';
+        }
         if (!qrCode && !qrCodeImage) {
             return sendJson(res, 502, { error: 'O gateway não retornou os dados do QR Code. Tente novamente.' });
         }
