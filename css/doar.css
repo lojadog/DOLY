@@ -393,6 +393,14 @@ body {
     margin: 10px auto;
 }
 
+.pix-qr-code qrcode,
+.pix-qr-code .qrcode-output {
+    display: grid;
+    width: 240px;
+    height: 240px;
+    place-items: center;
+}
+
 .pix-qr-code img,
 .pix-qr-code canvas {
     display: block;
