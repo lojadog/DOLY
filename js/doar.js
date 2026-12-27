@@ -155,10 +155,14 @@
     }
 
     function renderPixCode(payload) {
-        if (typeof window.QRCode !== 'function') {
-            throw new Error('O gerador local de QR Code não carregou.');
-        }
         qrContainer.replaceChildren();
+        if (typeof window.QRCode !== 'function') {
+            const notice = document.createElement('p');
+            notice.className = 'pix-qr-fallback';
+            notice.textContent = 'O QR visual não carregou. Copie o código Pix abaixo para pagar no aplicativo do seu banco.';
+            qrContainer.appendChild(notice);
+            return;
+        }
         new window.QRCode(qrContainer, {
             text: payload,
             width: 240,
