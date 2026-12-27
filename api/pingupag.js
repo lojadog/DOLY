@@ -119,7 +119,7 @@ async function createCharge(req, res, apiKey) {
                 amount: amountCents,
                 currency: 'BRL',
                 payment_method: 'pix',
-                description: 'Doação para a campanha da Milena Protetora',
+                description: 'Animal',
                 reference,
                 source: 'api_externa',
                 customer
