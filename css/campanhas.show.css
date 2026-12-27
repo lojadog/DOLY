@@ -57,12 +57,6 @@ body {
     text-align: center;
 }
 
-.campaign-tagline-icon {
-    flex: 0 0 auto;
-    color: #e45f78;
-    font-size: 25px;
-}
-
 .campaign-tagline {
     max-width: 760px;
     margin: 0;
@@ -72,14 +66,86 @@ body {
     line-height: 1.4;
 }
 
+.milena-profile-heading {
+    max-width: 680px;
+    margin: 0 auto 16px;
+    padding: 4px 12px 0;
+    text-align: center;
+}
+
+.milena-profile-eyebrow {
+    margin: 0 0 8px;
+    color: #548b83;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.milena-profile-heading h2 {
+    margin: 0;
+    color: #29383a;
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.milena-profile-heading h2 span {
+    color: #4f9a8f;
+}
+
+.milena-profile-story {
+    padding: 0 12px;
+    text-align: center;
+}
+
+.milena-profile-story p {
+    margin: 0 0 13px;
+    color: #526164;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.milena-profile-story strong {
+    color: #42877d;
+    font-weight: 700;
+}
+
+.milena-profile-story blockquote {
+    margin: 16px 0;
+    padding: 14px 17px;
+    border-left: 4px solid #68b1a7;
+    border-radius: 10px;
+    background: #f9eff0;
+    color: #315e58;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+}
+
 @media (max-width: 480px) {
     .campaign-tagline-card {
         gap: 10px;
         padding: 17px 14px;
     }
 
-    .campaign-tagline-icon {
-        font-size: 21px;
+    .milena-profile-heading {
+        margin-bottom: 13px;
+        padding: 2px 6px 0;
+    }
+
+    .milena-profile-heading h2 {
+        font-size: 25px;
+    }
+
+    .milena-profile-story {
+        padding: 0 5px;
+    }
+
+    .milena-profile-story p,
+    .milena-profile-story blockquote {
+        font-size: 14px;
     }
 }
 

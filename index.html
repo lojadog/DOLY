@@ -53,12 +53,11 @@
                                                                     })(window, document, "clarity", "script", "dcvdlme6mo");
                                                                 </script>
                                                                 <!-- MS clarity Code -->
-                                                                <script src="js/api.js" async="" defer=""></script>
                                                             
                                                             <meta charset="utf-8">
                                                             <meta http-equiv="X-UA-Compatible" content="IE=edge">
                                                             <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no">
-                                                            <link href="images/favicon.webp" rel="icon">
+                                                            <link href="images/logo.webp" rel="icon">
                                                             <meta name="version-id" content="1.43.0">
                                                             
                                                             <title>
@@ -80,8 +79,7 @@
                                                             <link rel="stylesheet" type="text/css" href="css/app.css">
                                                             <link rel="stylesheet" type="text/css" href="css/stylesheet.css">
 
-                                                                    <link rel="stylesheet" type="text/css" href="css/campanhas.show.css?v=mobile-paws-1">
-                                                                    <link rel="stylesheet" type="text/css" href="css/campanhas.doar.sucesso.css">
+            <link rel="stylesheet" type="text/css" href="css/campanhas.show.css?v=profile-1">
                                                             
                                                             <meta name="facebook-domain-verification" content="2vayg83ud4l8jcc22a1gaw4zrxen4h">
 
@@ -164,7 +162,7 @@
                                                                 <!-- Content
                                                                 ============================================= -->
                                                             <div id="content" ng-controller="CampanhaShowController">
-                                                                <span ng-init="campanha = {" vitrines":[{"id":265008,"campanha_id":173473,"tipo":"imagem","data_src":"https:\="" \="" d1lby4uzo433ae.cloudfront.net\="" production\="" public\="" campanhas\="" 173473\="" vitrine-2c830db0-fd5b-11f1-83a0-dbc2d20e6773.png","ordem":0}]}"=""></span>
+                                                                <span ng-init="campanha = { vitrines: [{ id: 265008, campanha_id: 173473, tipo: 'imagem', data_src: 'https://d1lby4uzo433ae.cloudfront.net/production/public/campanhas/173473/vitrine-2c830db0-fd5b-11f1-83a0-dbc2d20e6773.png', ordem: 0 }] }"></span>
 
                                                                 <section class="section py-2 my-2">
                                                                     <div class="container campanhas show">
@@ -175,8 +173,18 @@
 
                                                                         <div class="row">
                                                                             <div class="col-sm-7">
+                                                                                <div class="milena-profile-heading">
+                                                                                    <p class="milena-profile-eyebrow">Quem é a Milena</p>
+                                                                                    <h2 id="milena-profile-title">Nada é por acaso. Nós já salvamos mais de <span>700 vidas.</span></h2>
+                                                                                </div>
                                                                                 <div class="bg-light shadow-sm rounded mb-4 overflow-hidden">
                                                                                     <campanha-galeria vitrines="campanha.vitrines"></campanha-galeria>
+                                                                                </div>
+                                                                                <div class="milena-profile-story" aria-labelledby="milena-profile-title">
+                                                                                    <p>Eu sou a Milena, tenho 28 anos, sou <strong>protetora animal da SOS Animal Help</strong> e estudante de veterinária.</p>
+                                                                                    <p>Mas a minha história com os animais não começou agora. Venho de uma família de protetores. Desde criança, acompanhava meus avós nos resgates. Aos 6 anos cuidei do meu primeiro cachorro resgatado, e minha avó me ensinou a limpar, tirar pulgas e carrapatos. <strong>Esse amor está no meu sangue, na minha história.</strong></p>
+                                                                                    <blockquote>E hoje eu posso viver esse propósito 24h por dia!</blockquote>
+                                                                                    <p>Sou uma das protetoras animais da SOS Animal Help e levo ajuda real para os abrigos que já não podem mais esperar. As necessidades são muitas: ração, remédios, veterinário e socorro urgente.</p>
                                                                                 </div>
                                                                                 <section class="campaign-video-card bg-light shadow-sm rounded mb-4" aria-label="Vídeo da campanha da Milena">
                                                                                     <video class="campaign-video" controls autoplay muted loop controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" aria-label="Vídeo sobre o trabalho de resgate e cuidado de animais">
@@ -315,10 +323,6 @@
                                                             <div id="mensagem">
                                                                             </div>
 
-                                                            <script src="js/safe2pay.security.min.js"></script>
-                                                            <script type="text/javascript">
-                                                                Safe2Pay.Init("PC637CE1799");
-                                                            </script>
                                                             <script type="application/javascript"> 
                                                                 // CREATE VIDEOS "CLASS" to handler videos
                                                                 var loadApiYTTimeout;
