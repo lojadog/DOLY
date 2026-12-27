@@ -201,6 +201,16 @@
             const image = document.createElement('img');
             image.src = charge.qrCodeImage;
             image.alt = 'QR Code Pix para a doação';
+            image.addEventListener('error', () => {
+                if (charge.qrCode) {
+                    renderPixCode(charge.qrCode);
+                    return;
+                }
+                const notice = document.createElement('p');
+                notice.className = 'pix-qr-fallback';
+                notice.textContent = 'O QR Code não veio em um formato válido. Copie o código Pix abaixo para pagar.';
+                qrContainer.replaceChildren(notice);
+            }, { once: true });
             qrContainer.appendChild(image);
         } else if (charge.qrCode) {
             renderPixCode(charge.qrCode);
