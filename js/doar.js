@@ -39,6 +39,7 @@
     const contributeButton = form.querySelector('.contribute-button');
     let selectedSuggestedAmount = 50;
     let paymentStatusTimer = null;
+    let qrAngularScope = null;
 
     const selectedPayment = () => document.querySelector('.payment-choice[aria-pressed="true"]');
     const currency = (value) => new Intl.NumberFormat('pt-BR', {
@@ -156,22 +157,25 @@
 
     function renderPixCode(payload) {
         qrContainer.replaceChildren();
-        if (typeof window.QRCode !== 'function') {
+        try {
+            const angular = window.angular;
+            const appElement = document.querySelector('[ng-app]');
+            const injector = angular && appElement ? angular.element(appElement).injector() : null;
+            if (!injector) throw new Error('Gerador de QR indisponível.');
+
+            if (qrAngularScope) qrAngularScope.$destroy();
+            qrAngularScope = injector.get('$rootScope').$new();
+            const qrcode = document.createElement('qrcode');
+            qrcode.setAttribute('url', payload);
+            const linkedQrCode = injector.get('$compile')(qrcode)(qrAngularScope);
+            qrContainer.appendChild(linkedQrCode[0]);
+            return;
+        } catch (error) {
             const notice = document.createElement('p');
             notice.className = 'pix-qr-fallback';
             notice.textContent = 'O QR visual não carregou. Copie o código Pix abaixo para pagar no aplicativo do seu banco.';
             qrContainer.appendChild(notice);
-            return;
         }
-        new window.QRCode(qrContainer, {
-            text: payload,
-            width: 240,
-            height: 240,
-            typeNumber: 0,
-            colorDark: '#000000',
-            colorLight: '#ffffff',
-            correctLevel: window.QRCode.CorrectLevel.M
-        });
     }
 
     async function pingupagRequest(payload) {
@@ -188,6 +192,10 @@
     }
 
     function renderGatewayPix(charge) {
+        if (qrAngularScope) {
+            qrAngularScope.$destroy();
+            qrAngularScope = null;
+        }
         qrContainer.replaceChildren();
         if (charge.qrCodeImage) {
             const image = document.createElement('img');
