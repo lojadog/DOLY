@@ -43,6 +43,15 @@ function cleanCustomer(customer) {
     return { name, email, document, phone };
 }
 
+function providerChargeError(statusCode) {
+    if (statusCode === 400) return 'O PinguPag recusou os dados da cobrança. Confira valor, e-mail, CPF/CNPJ e celular.';
+    if (statusCode === 401) return 'A chave do PinguPag não foi aceita. Confira PINGUPAG_API_KEY na Vercel.';
+    if (statusCode === 403) return 'A conta PinguPag não tem autorização para criar essa cobrança.';
+    if (statusCode === 404) return 'O endereço da API não foi encontrado. Confira o endpoint indicado pelo PinguPag.';
+    if (statusCode === 429) return 'O PinguPag recebeu muitas tentativas. Aguarde um pouco e tente novamente.';
+    return 'O PinguPag não conseguiu criar a cobrança agora. Tente novamente mais tarde.';
+}
+
 async function createCharge(req, res, apiKey) {
     const amountCents = Number(req.body?.amountCents);
     const customer = cleanCustomer(req.body?.customer);
@@ -68,8 +77,13 @@ async function createCharge(req, res, apiKey) {
             })
         }, apiKey);
 
-        if (!response.ok || payload?.status !== 'success') {
-            return sendJson(res, 502, { error: 'Não foi possível gerar o Pix agora. Confira os dados e tente novamente.' });
+        if (!response.ok) {
+            console.error(`PinguPag create request returned HTTP ${response.status}.`);
+            return sendJson(res, 502, { error: providerChargeError(response.status) });
+        }
+        if (payload?.status !== 'success') {
+            console.error('PinguPag create request returned an unexpected response status.');
+            return sendJson(res, 502, { error: 'O PinguPag respondeu, mas não confirmou a criação do Pix. Confira sua conta e tente novamente.' });
         }
 
         const qrCode = typeof payload.qr_code === 'string' ? payload.qr_code : '';
