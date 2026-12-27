@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel da campanha</title>
+    <link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+    <main class="login-screen" id="panel-login">
+        <section class="login-card">
+            <p class="eyebrow">CAMPANHA DO BEM</p>
+            <h1>Acesso ao painel</h1>
+            <p>Digite a senha para editar a campanha.</p>
+            <form id="panel-login-form">
+                <label for="panel-password">Senha</label>
+                <input id="panel-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="save-button login-button" type="submit">Entrar</button>
+                <p id="login-error" class="login-error" role="alert" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <div id="admin-app" hidden>
+    <header class="admin-header">
+        <div class="admin-header-inner">
+            <div>
+                <p class="eyebrow">CAMPANHA DO BEM</p>
+                <h1>Painel da campanha</h1>
+            </div>
+            <a class="view-site-link" href="index.html">Ver página</a>
+        </div>
+    </header>
+
+    <main class="admin-layout">
+        <section class="editor-card">
+            <h2>Editar conteúdo</h2>
+            <p class="intro">Atualize as informações e a foto que aparecem na página da campanha.</p>
+
+            <form id="campaign-editor">
+                <label for="campaign-title">Título da campanha</label>
+                <input id="campaign-title" name="title" type="text" maxlength="120" required>
+
+                <label for="campaign-organizer">Nome do organizador</label>
+                <input id="campaign-organizer" name="organizer" type="text" maxlength="120" required>
+
+                <label for="campaign-cause">Causa</label>
+                <input id="campaign-cause" name="cause" type="text" maxlength="80" required>
+
+                <label for="campaign-description">Sobre a campanha</label>
+                <textarea id="campaign-description" name="description" rows="8" maxlength="6000" required></textarea>
+
+                <label for="campaign-photo">Foto de capa</label>
+                <input id="campaign-photo" name="photo" type="file" accept="image/*">
+                <p class="field-hint">Ela aparece no topo da campanha, acima dos valores, no formato do exemplo.</p>
+                <button class="remove-photo-button" id="remove-photo" type="button">Remover foto</button>
+
+                <div class="photo-preview-wrap" id="photo-preview-wrap" hidden>
+                    <img id="photo-preview" alt="Prévia da foto da campanha">
+                </div>
+
+                <section class="payment-settings" aria-labelledby="payment-settings-title">
+                    <h3 id="payment-settings-title">Recebimento</h3>
+                    <label for="pix-key">Chave Pix</label>
+                    <input id="pix-key" name="pixKey" type="text" autocomplete="off" placeholder="CPF, e-mail, celular ou chave aleatória">
+
+                    <div class="payment-settings-row">
+                        <div>
+                            <label for="pix-name">Nome do recebedor</label>
+                            <input id="pix-name" name="pixName" type="text" maxlength="25" placeholder="Como aparece no banco">
+                        </div>
+                        <div>
+                            <label for="pix-city">Cidade do recebedor</label>
+                            <input id="pix-city" name="pixCity" type="text" maxlength="15" placeholder="Cidade">
+                        </div>
+                    </div>
+
+                    <label for="payment-mode">Forma de pagamento</label>
+                    <select id="payment-mode" name="paymentMode">
+                        <option value="pix-key">QR Code Pix pela chave</option>
+                        <option value="gateway">Gateway de pagamento</option>
+                    </select>
+
+                    <div id="gateway-settings" hidden>
+                        <label for="gateway-name">Nome do gateway</label>
+                        <input id="gateway-name" name="gatewayName" type="text" placeholder="Nome do provedor de pagamento">
+                        <p class="field-hint">A conexão de um gateway precisa de integração no servidor. Não coloque senha ou token secreto aqui.</p>
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button class="save-button" type="submit">Salvar alterações</button>
+                    <button class="reset-button" id="reset-campaign" type="button">Restaurar original</button>
+                </div>
+                <p id="editor-status" class="editor-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="storage-note">As alterações ficam salvas neste navegador.</p>
+        </section>
+
+        <aside class="preview-card" aria-labelledby="preview-title">
+            <h2 id="preview-title">Prévia</h2>
+            <article class="campaign-preview">
+                <img id="preview-photo" class="preview-photo" alt="Foto da campanha" hidden>
+                <h3 id="preview-campaign-title"></h3>
+                <p class="preview-meta"><span id="preview-organizer"></span><span id="preview-cause"></span></p>
+                <h4>Sobre esta campanha</h4>
+                <p id="preview-description" class="preview-description"></p>
+            </article>
+        </aside>
+    </main>
+    </div>
+
+    <script src="js/campaign-content.js"></script>
+    <script src="js/painel.js"></script>
+</body>
+</html>

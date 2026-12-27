@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#fff8f7"/>
+  <g fill="#d98591" opacity=".8">
+    <g transform="translate(16 26) rotate(-18 15 12)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(112 72) rotate(14 15 12) scale(.76)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(250 26) rotate(-8 15 12) scale(.9)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(386 42) rotate(18 15 12) scale(.7)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(36 132) rotate(12 15 12) scale(.8)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(205 126) rotate(-22 15 12) scale(.68)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(336 142) rotate(8 15 12) scale(.88)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(88 250) rotate(-12 15 12) scale(.72)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(258 264) rotate(20 15 12) scale(.95)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+    <g transform="translate(414 264) rotate(-15 15 12) scale(.68)">
+      <ellipse cx="4" cy="5" rx="3.3" ry="4.1"/><ellipse cx="12" cy="1" rx="3.5" ry="4.2"/><ellipse cx="21" cy="2" rx="3.5" ry="4.2"/><ellipse cx="28" cy="8" rx="3.2" ry="4"/><ellipse cx="16" cy="15" rx="7.2" ry="6"/>
+    </g>
+  </g>
+</svg>
