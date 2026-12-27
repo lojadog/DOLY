@@ -22,6 +22,8 @@
     const backToMessageButton = document.getElementById('back-to-message');
     const donorNameInput = document.getElementById('donor-name');
     const cpfInput = document.getElementById('donor-cpf');
+    const companyCheckbox = document.getElementById('donate-as-company');
+    const donorDocumentLabel = document.querySelector('label[for="donor-cpf"]');
     const phoneInput = document.getElementById('donor-phone');
     const emailInput = document.getElementById('donor-email');
     const termsCheckbox = document.getElementById('terms-consent');
@@ -33,7 +35,10 @@
     const pixBeneficiary = document.getElementById('pix-beneficiary');
     const copyPixButton = document.getElementById('copy-pix-code');
     const copyPixStatus = document.getElementById('copy-pix-status');
+    const pixPaymentStatus = document.getElementById('pix-payment-status');
+    const contributeButton = form.querySelector('.contribute-button');
     let selectedSuggestedAmount = 50;
+    let paymentStatusTimer = null;
 
     const selectedPayment = () => document.querySelector('.payment-choice[aria-pressed="true"]');
     const currency = (value) => new Intl.NumberFormat('pt-BR', {
@@ -165,6 +170,79 @@
         });
     }
 
+    async function pingupagRequest(payload) {
+        const response = await fetch('/api/pingupag', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok) {
+            throw new Error(result?.error || 'Não foi possível falar com o gateway. Tente novamente.');
+        }
+        return result;
+    }
+
+    function renderGatewayPix(charge) {
+        qrContainer.replaceChildren();
+        if (charge.qrCodeImage) {
+            const image = document.createElement('img');
+            image.src = charge.qrCodeImage;
+            image.alt = 'QR Code Pix para a doação';
+            qrContainer.appendChild(image);
+        } else if (charge.qrCode) {
+            renderPixCode(charge.qrCode);
+        } else {
+            throw new Error('O gateway não retornou um QR Code Pix.');
+        }
+
+        pixCodeInput.value = charge.qrCode || '';
+        pixBeneficiary.textContent = 'Animais';
+        pixPaymentStatus.hidden = false;
+        pixPaymentStatus.classList.remove('is-success', 'is-error');
+        pixPaymentStatus.textContent = 'Aguardando a confirmação do pagamento...';
+    }
+
+    function stopPaymentStatusPolling() {
+        if (paymentStatusTimer !== null) {
+            window.clearInterval(paymentStatusTimer);
+            paymentStatusTimer = null;
+        }
+    }
+
+    function startPaymentStatusPolling(reference) {
+        stopPaymentStatusPolling();
+        let checking = false;
+        const checkStatus = async () => {
+            if (checking) return;
+            checking = true;
+            try {
+                const result = await pingupagRequest({ action: 'status', reference });
+                const status = String(result.status || '').toLowerCase();
+                if (status === 'approved') {
+                    pixPaymentStatus.textContent = 'Pagamento confirmado. Muito obrigada pela sua doação!';
+                    pixPaymentStatus.classList.add('is-success');
+                    pixPaymentStatus.classList.remove('is-error');
+                    stopPaymentStatusPolling();
+                } else if (['failed', 'refunded', 'chargeback'].includes(status)) {
+                    pixPaymentStatus.textContent = 'Este Pix não foi aprovado. Confira o status no aplicativo do seu banco.';
+                    pixPaymentStatus.classList.add('is-error');
+                    pixPaymentStatus.classList.remove('is-success');
+                    stopPaymentStatusPolling();
+                } else {
+                    pixPaymentStatus.textContent = 'Aguardando a confirmação do pagamento...';
+                }
+            } catch (error) {
+                pixPaymentStatus.textContent = 'Ainda não foi possível consultar o pagamento. O Pix continua disponível acima.';
+            } finally {
+                checking = false;
+            }
+        };
+
+        checkStatus();
+        paymentStatusTimer = window.setInterval(checkStatus, 8000);
+    }
+
     amountButtons.forEach((button) => {
         button.addEventListener('click', () => {
             selectedSuggestedAmount = Number(button.dataset.amount);
@@ -225,18 +303,36 @@
     });
 
     backToMessageButton.addEventListener('click', () => {
+        stopPaymentStatusPolling();
         paymentStep.hidden = true;
         messageStep.hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    companyCheckbox.addEventListener('change', () => {
+        donorDocumentLabel.firstChild.textContent = companyCheckbox.checked ? 'CNPJ' : 'CPF';
+        cpfInput.maxLength = companyCheckbox.checked ? 18 : 14;
+        cpfInput.value = '';
+        cpfInput.setCustomValidity('');
+    });
+
     cpfInput.addEventListener('input', () => {
-        const digits = cpfInput.value.replace(/\D/g, '').slice(0, 11);
-        cpfInput.value = digits
-            .replace(/^(\d{3})(\d)/, '$1.$2')
-            .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
-            .replace(/(\d{3})\.(\d{3})\.(\d{3})(\d{1,2})$/, '$1.$2.$3-$4');
-        cpfInput.setCustomValidity(digits.length === 11 ? '' : 'Informe os 11 números do CPF.');
+        const isCompany = companyCheckbox.checked;
+        const digits = cpfInput.value.replace(/\D/g, '').slice(0, isCompany ? 14 : 11);
+        if (isCompany) {
+            cpfInput.value = digits
+                .replace(/^(\d{2})(\d)/, '$1.$2')
+                .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+                .replace(/(\d{2})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3/$4')
+                .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+            cpfInput.setCustomValidity(digits.length === 14 ? '' : 'Informe os 14 números do CNPJ.');
+        } else {
+            cpfInput.value = digits
+                .replace(/^(\d{3})(\d)/, '$1.$2')
+                .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+                .replace(/(\d{3})\.(\d{3})\.(\d{3})(\d{1,2})$/, '$1.$2.$3-$4');
+            cpfInput.setCustomValidity(digits.length === 11 ? '' : 'Informe os 11 números do CPF.');
+        }
     });
 
     phoneInput.addEventListener('input', () => {
@@ -257,7 +353,7 @@
         if (termsCheckbox.checked) termsError.hidden = true;
     });
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!termsCheckbox.checked) {
             termsError.hidden = false;
@@ -266,13 +362,35 @@
         }
         termsError.hidden = true;
 
-        const amount = currentAmount();
+        const amount = validateAmount();
+        if (amount === null) return;
+
+        const originalButtonText = contributeButton.textContent;
+        contributeButton.disabled = true;
+        contributeButton.textContent = 'Gerando Pix...';
         try {
             const settings = readPaymentSettings();
-            const payload = buildPixPayload(amount, settings);
-            renderPixCode(payload);
-            pixCodeInput.value = payload;
-            pixBeneficiary.textContent = `Recebedor: ${normalizeMerchantText(settings.pixName, 25)} — ${normalizeMerchantText(settings.pixCity, 15)}`;
+            if (settings.paymentMode === 'pix-key') {
+                stopPaymentStatusPolling();
+                const payload = buildPixPayload(amount, settings);
+                renderPixCode(payload);
+                pixCodeInput.value = payload;
+                pixBeneficiary.textContent = `Recebedor: ${normalizeMerchantText(settings.pixName, 25)} — ${normalizeMerchantText(settings.pixCity, 15)}`;
+                pixPaymentStatus.hidden = true;
+            } else {
+                const charge = await pingupagRequest({
+                    action: 'create',
+                    amountCents: Math.round(amount * 100),
+                    customer: {
+                        name: donorNameInput.value.trim(),
+                        email: emailInput.value.trim(),
+                        document: cpfInput.value,
+                        phone: phoneInput.value
+                    }
+                });
+                renderGatewayPix(charge);
+                startPaymentStatusPolling(charge.reference);
+            }
             pixConfigError.hidden = true;
             paymentStep.hidden = false;
             messageStep.hidden = true;
@@ -281,6 +399,9 @@
         } catch (error) {
             pixConfigError.textContent = error.message;
             pixConfigError.hidden = false;
+        } finally {
+            contributeButton.disabled = false;
+            contributeButton.textContent = originalButtonText;
         }
     });
 

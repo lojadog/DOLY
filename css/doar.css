@@ -407,6 +407,35 @@ body {
     text-align: center;
 }
 
+.identity-data-note {
+    margin: -5px 0 18px;
+    color: #596b75;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pix-payment-status {
+    margin: 12px 0 0;
+    color: #526164;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.pix-payment-status.is-success {
+    color: #297b6d;
+}
+
+.pix-payment-status.is-error {
+    color: #a12b2b;
+}
+
+.contribute-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
 .pix-copy-label {
     display: block;
     margin-bottom: 7px;

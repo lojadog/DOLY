@@ -55,6 +55,7 @@
                 <section class="donation-card identification-card" aria-labelledby="identification-title">
                     <h2 id="identification-title" class="card-title">Identificação</h2>
 
+                    <p class="identity-data-note">Nome, e-mail, CPF/CNPJ e celular serão enviados ao PinguPag para criar a cobrança Pix.</p>
                     <div class="identity-field">
                         <label class="identity-label" for="donor-name">Nome Completo<span class="required-mark">*</span></label>
                         <input class="identity-input" id="donor-name" name="donorName" type="text" autocomplete="name" placeholder="Nome completo como consta em seu CPF" required>
@@ -129,6 +130,7 @@
                     <textarea id="pix-copy-code" class="pix-copy-code" readonly></textarea>
                     <button id="copy-pix-code" class="copy-pix-button" type="button">Copiar código Pix</button>
                     <p id="copy-pix-status" class="copy-pix-status" role="status" aria-live="polite"></p>
+                    <p id="pix-payment-status" class="pix-payment-status" role="status" aria-live="polite" hidden></p>
                 </section>
                 <div class="message-back-row">
                     <button id="back-to-message" class="back-step-button" type="button">Voltar</button>
