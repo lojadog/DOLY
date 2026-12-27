@@ -67,8 +67,26 @@ function cleanCustomer(customer) {
     return { customer: { name, email, document, phone } };
 }
 
-function providerChargeError(statusCode) {
-    if (statusCode === 400) return 'O PinguPag recusou os dados da cobrança. Confira valor, e-mail, CPF/CNPJ e celular.';
+function providerChargeError(statusCode, payload, customer) {
+    if (statusCode === 400) {
+        const errors = payload?.errors && typeof payload.errors === 'object' ? Object.keys(payload.errors) : [];
+        const safeFields = errors
+            .filter((field) => /^[a-zA-Z0-9_.-]{1,80}$/.test(field))
+            .slice(0, 6);
+        if (safeFields.length) return `O PinguPag recusou estes campos: ${safeFields.join(', ')}.`;
+
+        const details = [payload?.message, payload?.error, payload?.detail]
+            .find((value) => typeof value === 'string' && value.trim());
+        if (details) {
+            let safeDetail = details.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+            [customer?.name, customer?.email, customer?.document, customer?.phone].forEach((value) => {
+                if (value) safeDetail = safeDetail.split(value).join('[dado oculto]');
+            });
+            safeDetail = safeDetail.replace(/\b\d{10,14}\b/g, '[dado oculto]').slice(0, 180);
+            return `O PinguPag recusou a cobrança: ${safeDetail}`;
+        }
+        return 'O PinguPag recusou os dados da cobrança. Confira valor, e-mail, CPF/CNPJ e celular.';
+    }
     if (statusCode === 401) return 'A chave do PinguPag não foi aceita. Confira PINGUPAG_API_KEY na Vercel.';
     if (statusCode === 403) return 'A conta PinguPag não tem autorização para criar essa cobrança.';
     if (statusCode === 404) return 'O endereço da API não foi encontrado. Confira o endpoint indicado pelo PinguPag.';
@@ -102,7 +120,7 @@ async function createCharge(req, res, apiKey) {
 
         if (!response.ok) {
             console.error(`PinguPag create request returned HTTP ${response.status}.`);
-            return sendJson(res, 502, { error: providerChargeError(response.status) });
+            return sendJson(res, 502, { error: providerChargeError(response.status, payload, customer) });
         }
         if (payload?.status !== 'success') {
             console.error('PinguPag create request returned an unexpected response status.');
