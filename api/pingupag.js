@@ -11,9 +11,11 @@ function sendJson(res, statusCode, payload) {
 function normalizeQrCodeImage(value) {
     if (typeof value !== 'string') return '';
     const image = value.trim();
-    if (image.startsWith('data:image/')) return image;
-    const base64 = image.replace(/\s/g, '');
-    return /^[A-Za-z0-9+/]+={0,2}$/.test(base64) ? `data:image/png;base64,${base64}` : '';
+    const comma = image.indexOf(',');
+    const mime = image.startsWith('data:image/') && comma > 0 ? image.slice(0, comma) : 'data:image/png;base64';
+    const encoded = (comma > 0 && image.startsWith('data:image/') ? image.slice(comma + 1) : image).replace(/\s/g, '');
+    if (encoded.length < 100 || encoded.includes('...') || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return '';
+    return `${mime},${encoded}`;
 }
 
 async function requestProvider(path, options, apiKey) {
