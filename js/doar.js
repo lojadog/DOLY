@@ -190,7 +190,7 @@
                 height: 240,
                 colorDark: '#000000',
                 colorLight: '#ffffff',
-                correctLevel: QRCode.CorrectLevel.H
+                correctLevel: QRCode.CorrectLevel.L
             });
         } catch (error) {
             console.error('Falha ao gerar o QR Code Pix:', error);
