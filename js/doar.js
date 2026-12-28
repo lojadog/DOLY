@@ -165,7 +165,7 @@
 
             if (qrAngularScope) qrAngularScope.$destroy();
             qrAngularScope = injector.get('$rootScope').$new();
-            const qrcode = document.createElement('qrcode');
+            const qrcode = document.createElement('qrcode-generator');
             qrcode.setAttribute('url', payload);
             const linkedQrCode = injector.get('$compile')(qrcode)(qrAngularScope);
             qrContainer.appendChild(linkedQrCode[0]);
