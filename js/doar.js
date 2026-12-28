@@ -39,7 +39,6 @@
     const contributeButton = form.querySelector('.contribute-button');
     let selectedSuggestedAmount = 50;
     let paymentStatusTimer = null;
-    let qrAngularScope = null;
 
     const selectedPayment = () => document.querySelector('.payment-choice[aria-pressed="true"]');
     const currency = (value) => new Intl.NumberFormat('pt-BR', {
@@ -158,22 +157,21 @@
     function renderPixCode(payload) {
         qrContainer.replaceChildren();
         try {
-            const angular = window.angular;
-            const appElement = document.querySelector('[ng-app]');
-            const injector = angular && appElement ? angular.element(appElement).injector() : null;
-            if (!injector) throw new Error('Gerador de QR indisponível.');
+            const QRCode = window.QRCode;
+            if (typeof QRCode !== 'function') throw new Error('Gerador de QR indisponivel.');
 
-            if (qrAngularScope) qrAngularScope.$destroy();
-            qrAngularScope = injector.get('$rootScope').$new();
-            const qrcode = document.createElement('qrcode-generator');
-            qrcode.setAttribute('url', payload);
-            const linkedQrCode = injector.get('$compile')(qrcode)(qrAngularScope);
-            qrContainer.appendChild(linkedQrCode[0]);
-            return;
+            new QRCode(qrContainer, {
+                text: payload,
+                width: 240,
+                height: 240,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
         } catch (error) {
             const notice = document.createElement('p');
             notice.className = 'pix-qr-fallback';
-            notice.textContent = 'O QR visual não carregou. Copie o código Pix abaixo para pagar no aplicativo do seu banco.';
+            notice.textContent = 'O QR visual nao carregou. Copie o codigo Pix abaixo para pagar no aplicativo do seu banco.';
             qrContainer.appendChild(notice);
         }
     }
@@ -192,10 +190,6 @@
     }
 
     function renderGatewayPix(charge) {
-        if (qrAngularScope) {
-            qrAngularScope.$destroy();
-            qrAngularScope = null;
-        }
         qrContainer.replaceChildren();
         if (charge.qrCodeImage) {
             const image = document.createElement('img');
